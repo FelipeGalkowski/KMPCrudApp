@@ -1,0 +1,40 @@
+CREATE TABLE Task (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    isDone INTEGER AS kotlin.Boolean NOT NULL DEFAULT 0,
+    createdAt INTEGER NOT NULL
+);
+
+-- ===== CREATE =====
+insertTask:
+INSERT INTO Task(title, description, isDone, createdAt)
+VALUES (?, ?, ?, ?);
+
+-- ===== READ =====
+selectAll:
+SELECT * FROM Task ORDER BY createdAt DESC;
+
+selectById:
+SELECT * FROM Task WHERE id = ?;
+
+-- ===== UPDATE =====
+updateTask:
+UPDATE Task
+SET title = ?, description = ?, isDone = ?
+WHERE id = ?;
+
+toggleDone:
+UPDATE Task
+SET isDone = ?
+WHERE id = ?;
+
+-- ===== DELETE =====
+deleteTask:
+DELETE FROM Task WHERE id = ?;
+
+deleteAll:
+DELETE FROM Task;
+
+lastInsertRowId:
+SELECT last_insert_rowid();
